@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BioMed CareerHub — Global Biomedical Jobs</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="./config.js"></script><script defer src="./app.js"></script>
+</head>
+<body>
+<header><div><h1>BioMed CareerHub</h1><p>Global biomedical engineering opportunities</p></div><nav><a href="#jobs">Jobs</a><a href="#profile">Profile</a><a href="#applications">Applications</a><button id="signout" hidden>Sign out</button></nav></header>
+<main>
+<section id="auth" class="panel"><h2>Sign in / Create account</h2><div class="grid"><label>Email<input id="email" type="email" autocomplete="email"></label><label>Password<input id="password" type="password" autocomplete="current-password"></label></div><div class="actions"><button id="signin">Sign in</button><button id="signup" class="secondary">Create account</button></div><p id="authmsg" class="notice"></p></section>
+<div id="app" hidden>
+<section class="panel" id="profile"><h2>Your profile</h2><div class="grid">
+<label>Full name<input id="full_name"></label><label>Country<input id="country" placeholder="e.g. Uganda"></label>
+<label>Education<input id="education" placeholder="Degree / institution"></label><label>Experience (years)<input id="experience_years" type="number" min="0" max="60"></label>
+<label class="wide">Skills (comma separated)<input id="skills" placeholder="medical devices, imaging, calibration"></label>
+<label>LinkedIn profile URL<input id="linkedin_url" type="url"></label><label>Personal website<input id="website_url" type="url"></label>
+<label class="wide">Upload CV (PDF or DOCX, max 8 MB)<input id="cv" type="file" accept=".pdf,.docx"></label>
+</div><button id="saveprofile">Save profile</button><p id="profilemsg" class="notice"></p><p class="muted">CV file is stored privately. This starter does not extract its contents automatically; enter skills and education above for matching.</p></section>
+<section class="panel" id="jobs"><h2>Worldwide jobs</h2><div class="grid filters"><label>Search<input id="q" placeholder="Biomedical engineer"></label><label>Country<input id="countryfilter" placeholder="Any country"></label><label>Posted<input id="postedfilter" type="date"></label></div><div class="actions"><button id="refresh">Refresh jobs</button><a class="button secondary" id="linkedinsearch" target="_blank" rel="noopener">Search LinkedIn directly ↗</a></div><div id="joblist" class="joblist"></div></section>
+<section class="panel" id="applications"><h2>My applications</h2><div id="applist"></div></section>
+</div>
+</main><footer>Job availability depends on connected sources. Always verify details on the employer's original page.</footer>
+</body></html>
