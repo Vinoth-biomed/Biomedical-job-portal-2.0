@@ -46,8 +46,8 @@ The workflow runs at 05:00 and 11:00 UTC, which is 08:00 and 14:00 Africa/Kampal
 ## Step 6 — Test data collection
 Open Actions → Scheduled biomedical job sync → Run workflow. Check the run log. Then inspect the `jobs` table in Supabase and refresh the website. No jobs will arrive until at least one provider credential is valid and the provider returns matching listings.
 
-## Step 7 — Host the website
-Deploy the `frontend/` folder as a static site using a host that supports static HTML (for example Cloudflare Pages). Set the site root/build output directory to `frontend`; no build command is needed. Configure your chosen host's domain and HTTPS.
+## Step 7 — Deploy the website with GitHub Pages
+The deployment workflow publishes the repository-root dashboard files (`index.html`, `styles.css`, `app.js`, `config.js`) to GitHub Pages. Merge the verified deployment branch into `main`, then open GitHub → Settings → Pages and select **GitHub Actions** as the build and deployment source if it is not already selected. The workflow runs automatically on pushes to `main` and can also be started manually from Actions. Wait for the deployment workflow to finish successfully before sharing the site URL.
 
 ## Step 8 — Test user workflow
 1. Create a test account and sign in.
