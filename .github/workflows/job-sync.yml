@@ -1,0 +1,40 @@
+name: Scheduled biomedical job sync
+
+on:
+  schedule:
+    # 08:00 and 14:00 Africa/Kampala (UTC+3)
+    - cron: "0 5,11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check required secrets
+        id: config
+        shell: bash
+        env:
+          FUNCTION_URL: ${{ secrets.SUPABASE_INGEST_FUNCTION_URL }}
+          INGEST_SECRET: ${{ secrets.INGEST_SECRET }}
+        run: |
+          if [[ -z "$FUNCTION_URL" || -z "$INGEST_SECRET" ]]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Add SUPABASE_INGEST_FUNCTION_URL and INGEST_SECRET in repository Actions secrets to enable job ingestion."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Trigger Supabase job ingestion
+        if: steps.config.outputs.configured == 'true'
+        env:
+          FUNCTION_URL: ${{ secrets.SUPABASE_INGEST_FUNCTION_URL }}
+          INGEST_SECRET: ${{ secrets.INGEST_SECRET }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --request POST "$FUNCTION_URL" \
+            --header "Content-Type: application/json" \
+            --header "x-ingest-secret: $INGEST_SECRET" \
+            --data '{}'
