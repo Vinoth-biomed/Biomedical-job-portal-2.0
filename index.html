@@ -1,26 +1,196 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>BioMed CareerHub — Global Biomedical Jobs</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioMed CareerHub | Global Biomedical Jobs</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="./config.js"></script><script defer src="./app.js"></script>
+  <script defer src="./config.js"></script>
+  <script defer src="./app.js"></script>
 </head>
+
 <body>
-<header><div><h1>BioMed CareerHub</h1><p>Global biomedical engineering opportunities</p></div><nav><a href="#jobs">Jobs</a><a href="#profile">Profile</a><a href="#applications">Applications</a><button id="signout" hidden>Sign out</button></nav></header>
+
+<header>
+  <div>
+    <h1>BioMed CareerHub</h1>
+    <p>Global Biomedical Opportunities</p>
+  </div>
+
+  <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#jobs">Jobs</a>
+    <a href="#profile">Profile</a>
+    <a href="#applications">Applications</a>
+    <button id="signout" hidden>Sign out</button>
+  </nav>
+</header>
+
 <main>
-<section id="auth" class="panel"><h2>Sign in / Create account</h2><div class="grid"><label>Email<input id="email" type="email" autocomplete="email"></label><label>Password<input id="password" type="password" autocomplete="current-password"></label></div><div class="actions"><button id="signin">Sign in</button><button id="signup" class="secondary">Create account</button></div><p id="authmsg" class="notice"></p></section>
+
+<!-- LOGIN -->
+<section id="auth" class="panel">
+  <h2>Welcome to BioMed CareerHub</h2>
+  <p class="muted">Sign in to explore biomedical engineering opportunities worldwide.</p>
+
+  <div class="grid">
+    <label>Email
+      <input id="email" type="email" autocomplete="email" placeholder="Enter your email">
+    </label>
+
+    <label>Password
+      <input id="password" type="password" autocomplete="current-password" placeholder="Enter password">
+    </label>
+  </div>
+
+  <div class="actions">
+    <button id="signin">Sign in</button>
+    <button id="signup" class="secondary">Create account</button>
+  </div>
+
+  <p id="authmsg" class="notice"></p>
+</section>
+
+<!-- DASHBOARD -->
 <div id="app" hidden>
-<section class="panel" id="profile"><h2>Your profile</h2><div class="grid">
-<label>Full name<input id="full_name"></label><label>Country<input id="country" placeholder="e.g. Uganda"></label>
-<label>Education<input id="education" placeholder="Degree / institution"></label><label>Experience (years)<input id="experience_years" type="number" min="0" max="60"></label>
-<label class="wide">Skills (comma separated)<input id="skills" placeholder="medical devices, imaging, calibration"></label>
-<label>LinkedIn profile URL<input id="linkedin_url" type="url"></label><label>Personal website<input id="website_url" type="url"></label>
-<label class="wide">Upload CV (PDF or DOCX, max 8 MB)<input id="cv" type="file" accept=".pdf,.docx"></label>
-</div><button id="saveprofile">Save profile</button><p id="profilemsg" class="notice"></p><p class="muted">CV file is stored privately. This starter does not extract its contents automatically; enter skills and education above for matching.</p></section>
-<section class="panel" id="jobs"><h2>Worldwide jobs</h2><div class="grid filters"><label>Search<input id="q" placeholder="Biomedical engineer"></label><label>Country<input id="countryfilter" placeholder="Any country"></label><label>Posted<input id="postedfilter" type="date"></label></div><div class="actions"><button id="refresh">Refresh jobs</button><a class="button secondary" id="linkedinsearch" target="_blank" rel="noopener">Search LinkedIn directly ↗</a></div><div id="joblist" class="joblist"></div></section>
-<section class="panel" id="applications"><h2>My applications</h2><div id="applist"></div></section>
+
+<section class="panel" id="dashboard">
+  <h2>Build Your Global Career in Biomedical Engineering</h2>
+  <p>Discover worldwide opportunities in medical devices, clinical engineering, healthcare technology, imaging and biomedical research.</p>
+  <div class="actions">
+    <a href="#jobs" class="button">Explore Jobs →</a>
+    <a href="#profile" class="button secondary">Complete Your Profile</a>
+  </div>
+</section>
+
+<!-- STATISTICS -->
+<section class="grid">
+
+  <div class="panel">
+    <h2>🌍 Worldwide</h2>
+    <p class="muted">Search biomedical jobs across countries.</p>
+  </div>
+
+  <div class="panel">
+    <h2>💼 Career Opportunities</h2>
+    <p class="muted">Explore engineering and healthcare roles.</p>
+  </div>
+
+  <div class="panel">
+    <h2>⭐ Skill Matching</h2>
+    <p class="muted">Compare your skills with available jobs.</p>
+  </div>
+
+  <div class="panel">
+    <h2>📋 Applications</h2>
+    <p class="muted">Keep track of jobs you have applied for.</p>
+  </div>
+
+</section>
+
+<!-- PROFILE -->
+<section class="panel" id="profile">
+  <h2>👤 Your Professional Profile</h2>
+
+  <div class="grid">
+
+    <label>Full Name
+      <input id="full_name" placeholder="Your full name">
+    </label>
+
+    <label>Country
+      <input id="country" placeholder="e.g. Uganda">
+    </label>
+
+    <label>Education
+      <input id="education" placeholder="Degree / Institution">
+    </label>
+
+    <label>Experience (Years)
+      <input id="experience_years" type="number" min="0" max="60">
+    </label>
+
+    <label class="wide">Skills
+      <input id="skills" placeholder="medical devices, imaging, calibration">
+    </label>
+
+    <label>LinkedIn Profile
+      <input id="linkedin_url" type="url" placeholder="https://linkedin.com/in/...">
+    </label>
+
+    <label>Personal Website
+      <input id="website_url" type="url" placeholder="https://yourwebsite.com">
+    </label>
+
+    <label class="wide">Upload CV (PDF or DOCX, max 8 MB)
+      <input id="cv" type="file" accept=".pdf,.docx">
+    </label>
+
+  </div>
+
+  <div class="actions">
+    <button id="saveprofile">Save Profile</button>
+  </div>
+
+  <p id="profilemsg" class="notice"></p>
+
+  <p class="muted">
+    Your CV is stored privately. This starter version does not automatically extract CV contents.
+  </p>
+</section>
+
+<!-- JOB SEARCH -->
+<section class="panel" id="jobs">
+  <h2>🔎 Find Your Dream Biomedical Job</h2>
+
+  <div class="grid">
+
+    <label>Job Title / Keywords
+      <input id="q" placeholder="Biomedical Engineer">
+    </label>
+
+    <label>Country
+      <input id="countryfilter" placeholder="Worldwide / Any country">
+    </label>
+
+    <label>Posted Date
+      <input id="postedfilter" type="date">
+    </label>
+
+  </div>
+
+  <div class="actions">
+    <button id="refresh">Search Jobs</button>
+
+    <a class="button secondary"
+       id="linkedinsearch"
+       href="https://www.linkedin.com/jobs/search/?keywords=biomedical%20engineer"
+       target="_blank"
+       rel="noopener">
+       Search LinkedIn ↗
+    </a>
+  </div>
+
+  <div id="joblist" class="joblist"></div>
+</section>
+
+<!-- APPLICATIONS -->
+<section class="panel" id="applications">
+  <h2>📋 My Applications</h2>
+  <p class="muted">Track the biomedical engineering jobs you have applied for.</p>
+  <div id="applist"></div>
+</section>
+
 </div>
-</main><footer>Job availability depends on connected sources. Always verify details on the employer's original page.</footer>
-</body></html>
+
+</main>
+
+<footer>
+  <p>BioMed CareerHub — Connecting Biomedical Engineers with Global Opportunities.</p>
+  <p>Always verify job details on the employer's original website.</p>
+</footer>
+
+</body>
+</html>
