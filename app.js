@@ -4,7 +4,15 @@
 
   const client = window.supabase?.createClient(
     cfg.SUPABASE_URL,
-    cfg.SUPABASE_ANON_KEY
+    cfg.SUPABASE_ANON_KEY,
+    {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+        storage: window.localStorage
+      }
+    }
   );
 
   const $ = id => document.getElementById(id);
@@ -387,9 +395,12 @@
     "https://www.linkedin.com/jobs/search/?keywords=biomedical%20engineer";
 
   // AUTH SESSION
+  // Read the saved session once on page load. The auth listener must use
+  // the session supplied by Supabase instead of calling getSession() again.
   if (ready()) {
-    client.auth.onAuthStateChange(() => {
-      session();
+    client.auth.onAuthStateChange((_event, currentSession) => {
+      user = currentSession?.user || null;
+      show();
     });
 
     session();
